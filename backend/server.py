@@ -170,21 +170,17 @@ async def create_session(x_session_id: str = Header(...)):
     user_doc = await db.users.find_one({"email": data['email']}, {"_id": 0})
     
     if not user_doc:
-        # Create new user with default role as student
+        # Create new user without role (will be set during onboarding)
         user = User(
             id=data['id'],
             email=data['email'],
             name=data['name'],
             picture=data.get('picture'),
-            role='student'
+            role=None
         )
         user_dict = user.model_dump()
         user_dict['created_at'] = user_dict['created_at'].isoformat()
         await db.users.insert_one(user_dict)
-        
-        # Create student profile
-        profile = StudentProfile(user_id=user.id)
-        await db.student_profiles.insert_one(profile.model_dump())
     else:
         user = User(**user_doc)
     
