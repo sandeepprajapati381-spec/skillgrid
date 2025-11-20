@@ -1,52 +1,84 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
-
-const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
-    }
-  };
-
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
-  return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
-    </div>
-  );
-};
+import { useEffect, useState } from 'react';
+import '@/App.css';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { getCurrentUser, processSessionId } from './utils/auth';
+import { Toaster } from './components/ui/sonner';
+import LandingPage from './pages/LandingPage';
+import StudentDashboard from './pages/StudentDashboard';
+import GamePage from './pages/GamePage';
+import LeaderboardPage from './pages/LeaderboardPage';
+import AITutorPage from './pages/AITutorPage';
+import ParentDashboard from './pages/ParentDashboard';
+import TeacherDashboard from './pages/TeacherDashboard';
+import AdminDashboard from './pages/AdminDashboard';
+import ProfilePage from './pages/ProfilePage';
 
 function App() {
+  const [user, setUser] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const initAuth = async () => {
+      // Check for session_id in URL fragment
+      const hash = window.location.hash;
+      if (hash.includes('session_id=')) {
+        const sessionId = hash.split('session_id=')[1].split('&')[0];
+        try {
+          const data = await processSessionId(sessionId);
+          setUser(data.user);
+          // Clean URL
+          window.history.replaceState({}, document.title, window.location.pathname);
+        } catch (error) {
+          console.error('Auth error:', error);
+        }
+      } else {
+        // Check existing session
+        const currentUser = await getCurrentUser();
+        setUser(currentUser);
+      }
+      setLoading(false);
+    };
+
+    initAuth();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-lg font-medium text-gray-700">Loading SkillGrid...</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={user ? <Navigate to="/dashboard" /> : <LandingPage />} />
+          <Route
+            path="/dashboard"
+            element={
+              user ? (
+                user.role === 'student' ? <StudentDashboard user={user} setUser={setUser} /> :
+                user.role === 'parent' ? <ParentDashboard user={user} setUser={setUser} /> :
+                user.role === 'teacher' ? <TeacherDashboard user={user} setUser={setUser} /> :
+                user.role === 'admin' ? <AdminDashboard user={user} setUser={setUser} /> :
+                <StudentDashboard user={user} setUser={setUser} />
+              ) : (
+                <Navigate to="/" />
+              )
+            }
+          />
+          <Route path="/game/:subject/:topic/:level" element={user ? <GamePage user={user} /> : <Navigate to="/" />} />
+          <Route path="/leaderboard" element={user ? <LeaderboardPage user={user} /> : <Navigate to="/" />} />
+          <Route path="/ai-tutor" element={user ? <AITutorPage user={user} /> : <Navigate to="/" />} />
+          <Route path="/profile" element={user ? <ProfilePage user={user} setUser={setUser} /> : <Navigate to="/" />} />
         </Routes>
       </BrowserRouter>
+      <Toaster position="top-right" richColors />
     </div>
   );
 }
