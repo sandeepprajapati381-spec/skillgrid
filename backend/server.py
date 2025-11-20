@@ -477,6 +477,139 @@ async def ai_tutor_chat(data: Dict[str, Any], authorization: Optional[str] = Hea
         raise HTTPException(status_code=401, detail="Not authenticated")
     
     session_id = data.get('session_id', str(uuid.uuid4()))
+
+# =========================
+# FAMILY TREE ENDPOINTS
+# =========================
+
+@api_router.post("/student/add-friend")
+async def add_friend(data: Dict[str, str], authorization: Optional[str] = Header(None), session_token: Optional[str] = Cookie(None)):
+    """Add a friend by email or code"""
+    user = await get_current_user(authorization, session_token)
+    if not user or user.role != 'student':
+        raise HTTPException(status_code=403, detail="Only students can add friends")
+    
+    friend_identifier = data.get('friend_identifier')
+    
+    # Find friend by email or friend code
+    friend = await db.users.find_one({
+        "$or": [
+            {"email": friend_identifier},
+            {"id": friend_identifier}
+        ],
+        "role": "student"
+    }, {"_id": 0})
+    
+    if not friend:
+        raise HTTPException(status_code=404, detail="Student not found")
+    
+    if friend['id'] == user.id:
+        raise HTTPException(status_code=400, detail="Cannot add yourself as friend")
+    
+    # Check if already friends
+    existing = await db.friendships.find_one({
+        "$or": [
+            {"user1_id": user.id, "user2_id": friend['id']},
+            {"user1_id": friend['id'], "user2_id": user.id}
+        ]
+    })
+    
+    if existing:
+        raise HTTPException(status_code=400, detail="Already friends")
+    
+    # Create friendship
+    await db.friendships.insert_one({
+        "user1_id": user.id,
+        "user2_id": friend['id'],
+        "created_at": datetime.now(timezone.utc).isoformat()
+    })
+    
+    return {"message": "Friend added successfully", "friend": friend}
+
+@api_router.get("/student/friends")
+async def get_friends(authorization: Optional[str] = Header(None), session_token: Optional[str] = Cookie(None)):
+    """Get all friends"""
+    user = await get_current_user(authorization, session_token)
+    if not user or user.role != 'student':
+        raise HTTPException(status_code=403, detail="Only students can view friends")
+    
+    # Get all friendships
+    friendships = await db.friendships.find({
+        "$or": [
+            {"user1_id": user.id},
+            {"user2_id": user.id}
+        ]
+    }, {"_id": 0}).to_list(1000)
+    
+    friends = []
+    for friendship in friendships:
+        friend_id = friendship['user2_id'] if friendship['user1_id'] == user.id else friendship['user1_id']
+        friend_user = await db.users.find_one({"id": friend_id}, {"_id": 0})
+        friend_profile = await db.student_profiles.find_one({"user_id": friend_id}, {"_id": 0})
+        
+        if friend_user and friend_profile:
+            friends.append({
+                "user": friend_user,
+                "profile": friend_profile
+            })
+    
+    return friends
+
+@api_router.get("/student/family-tree")
+async def get_family_tree(authorization: Optional[str] = Header(None), session_token: Optional[str] = Cookie(None)):
+    """Get family tree with friends and their connections"""
+    user = await get_current_user(authorization, session_token)
+    if not user or user.role != 'student':
+        raise HTTPException(status_code=403, detail="Only students can view family tree")
+    
+    # Get all friendships in network (friends of friends)
+    all_friendships = await db.friendships.find({}, {"_id": 0}).to_list(10000)
+    
+    # Build network graph
+    visited = set()
+    network = []
+    
+    async def get_user_with_profile(user_id):
+        if user_id in visited:
+            return None
+        visited.add(user_id)
+        
+        user_data = await db.users.find_one({"id": user_id}, {"_id": 0})
+        profile_data = await db.student_profiles.find_one({"user_id": user_id}, {"_id": 0})
+        
+        if user_data and profile_data:
+            return {
+                "id": user_id,
+                "name": user_data['name'],
+                "picture": user_data.get('picture'),
+                "avatar": profile_data.get('avatar'),
+                "xp": profile_data.get('xp', 0),
+                "level": profile_data.get('level', 1)
+            }
+        return None
+    
+    # Start with current user
+    current = await get_user_with_profile(user.id)
+    if current:
+        network.append(current)
+    
+    # Get direct friends (depth 1)
+    for friendship in all_friendships:
+        if friendship['user1_id'] == user.id:
+            friend = await get_user_with_profile(friendship['user2_id'])
+            if friend:
+                network.append(friend)
+        elif friendship['user2_id'] == user.id:
+            friend = await get_user_with_profile(friendship['user1_id'])
+            if friend:
+                network.append(friend)
+    
+    return {
+        "user": current,
+        "network": network,
+        "total_friends": len(network) - 1
+    }
+
     message = data.get('message', '')
     
     # Get chat history
