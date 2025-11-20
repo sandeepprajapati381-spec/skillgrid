@@ -64,6 +64,7 @@ export default function StudentDashboard({ user, setUser }) {
           <nav className="hidden md:flex items-center gap-6">
             <Button variant="ghost" onClick={() => navigate('/dashboard')}>Home</Button>
             <Button variant="ghost" onClick={() => navigate('/leaderboard')}><Trophy className="w-4 h-4 mr-2" />Leaderboard</Button>
+            <Button variant="ghost" onClick={() => navigate('/family-tree')}><Users className="w-4 h-4 mr-2" />Family</Button>
             <Button variant="ghost" onClick={() => navigate('/ai-tutor')}><Sparkles className="w-4 h-4 mr-2" />AI Tutor</Button>
           </nav>
           <div className="flex items-center gap-4">
