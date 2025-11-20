@@ -59,16 +59,22 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={user ? <Navigate to="/dashboard" /> : <LandingPage />} />
+          <Route path="/" element={user ? (user.role ? <Navigate to="/dashboard" /> : <Navigate to="/onboarding/role" />) : <LandingPage />} />
+          <Route path="/onboarding/role" element={user ? <RoleSelectionPage user={user} setUser={setUser} /> : <Navigate to="/" />} />
+          <Route path="/onboarding/student" element={user ? <StudentOnboardingPage user={user} setUser={setUser} /> : <Navigate to="/" />} />
           <Route
             path="/dashboard"
             element={
               user ? (
-                user.role === 'student' ? <StudentDashboard user={user} setUser={setUser} /> :
-                user.role === 'parent' ? <ParentDashboard user={user} setUser={setUser} /> :
-                user.role === 'teacher' ? <TeacherDashboard user={user} setUser={setUser} /> :
-                user.role === 'admin' ? <AdminDashboard user={user} setUser={setUser} /> :
-                <StudentDashboard user={user} setUser={setUser} />
+                user.role ? (
+                  user.role === 'student' ? <StudentDashboard user={user} setUser={setUser} /> :
+                  user.role === 'parent' ? <ParentDashboard user={user} setUser={setUser} /> :
+                  user.role === 'teacher' ? <TeacherDashboard user={user} setUser={setUser} /> :
+                  user.role === 'admin' ? <AdminDashboard user={user} setUser={setUser} /> :
+                  <StudentDashboard user={user} setUser={setUser} />
+                ) : (
+                  <Navigate to="/onboarding/role" />
+                )
               ) : (
                 <Navigate to="/" />
               )
