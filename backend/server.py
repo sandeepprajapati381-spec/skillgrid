@@ -234,6 +234,65 @@ async def logout(response: Response, authorization: Optional[str] = Header(None)
     response.delete_cookie(key="session_token", path="/")
     return {"message": "Logged out successfully"}
 
+@api_router.post("/auth/update-role")
+async def update_role(data: Dict[str, str], authorization: Optional[str] = Header(None), session_token: Optional[str] = Cookie(None)):
+    """Update user role"""
+    user = await get_current_user(authorization, session_token)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    role = data.get('role')
+    if role not in ['student', 'parent', 'teacher', 'admin']:
+        raise HTTPException(status_code=400, detail="Invalid role")
+    
+    await db.users.update_one(
+        {"id": user.id},
+        {"$set": {"role": role}}
+    )
+    
+    # Create profile based on role
+    if role == 'student':
+        profile_exists = await db.student_profiles.find_one({"user_id": user.id})
+        if not profile_exists:
+            profile = StudentProfile(user_id=user.id)
+            await db.student_profiles.insert_one(profile.model_dump())
+    
+    return {"message": "Role updated successfully", "role": role}
+
+@api_router.post("/auth/complete-onboarding")
+async def complete_onboarding(data: Dict[str, Any], authorization: Optional[str] = Header(None), session_token: Optional[str] = Cookie(None)):
+    """Complete user onboarding with profile details"""
+    user = await get_current_user(authorization, session_token)
+    if not user:
+        raise HTTPException(status_code=401, detail="Not authenticated")
+    
+    role = data.get('role')
+    profile_data = data.get('profile', {})
+    
+    # Update user role
+    await db.users.update_one(
+        {"id": user.id},
+        {"$set": {"role": role}}
+    )
+    
+    # Update or create student profile with onboarding data
+    if role == 'student':
+        await db.student_profiles.update_one(
+            {"user_id": user.id},
+            {
+                "$set": {
+                    "grade": profile_data.get('grade'),
+                    "avatar": profile_data.get('avatar'),
+                    "age_group": profile_data.get('age'),
+                    "interests": profile_data.get('interests', [])
+                }
+            },
+            upsert=True
+        )
+    
+    return {"message": "Onboarding completed successfully"}
+
+
 # =========================
 # STUDENT ENDPOINTS
 # =========================
