@@ -5,7 +5,7 @@ import { Button } from '../components/ui/button';
 import { Card } from '../components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '../components/ui/avatar';
 import { Progress } from '../components/ui/progress';
-import { Calculator, BookOpen, Atom, Globe, Code, Sparkles, Trophy, LogOut, Target, TrendingUp, Award, Flame } from 'lucide-react';
+import { Calculator, BookOpen, Atom, Globe, Code, Sparkles, Trophy, LogOut, Target, TrendingUp, Award, Flame, Users } from 'lucide-react';
 import { logout } from '../utils/auth';
 import { toast } from 'sonner';
 
