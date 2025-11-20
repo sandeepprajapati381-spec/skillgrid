@@ -83,6 +83,7 @@ function App() {
           />
           <Route path="/game/:subject/:topic/:level" element={user ? <GamePage user={user} /> : <Navigate to="/" />} />
           <Route path="/leaderboard" element={user ? <LeaderboardPage user={user} /> : <Navigate to="/" />} />
+          <Route path="/family-tree" element={user ? <FamilyTreePage user={user} /> : <Navigate to="/" />} />
           <Route path="/ai-tutor" element={user ? <AITutorPage user={user} /> : <Navigate to="/" />} />
           <Route path="/profile" element={user ? <ProfilePage user={user} setUser={setUser} /> : <Navigate to="/" />} />
         </Routes>
