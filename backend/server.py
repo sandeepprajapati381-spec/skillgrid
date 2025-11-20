@@ -199,7 +199,10 @@ async def create_session(x_session_id: str = Header(...)):
     session_dict['created_at'] = session_dict['created_at'].isoformat()
     await db.user_sessions.insert_one(session_dict)
     
-    response = JSONResponse({"user": user.model_dump(), "session_token": session_token})
+    user_dict = user.model_dump()
+    user_dict['created_at'] = user_dict['created_at'].isoformat()
+    
+    response = JSONResponse({"user": user_dict, "session_token": session_token})
     response.set_cookie(
         key="session_token",
         value=session_token,
