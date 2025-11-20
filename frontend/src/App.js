@@ -9,6 +9,7 @@ import StudentOnboardingPage from './pages/StudentOnboardingPage';
 import StudentDashboard from './pages/StudentDashboard';
 import GamePage from './pages/GamePage';
 import LeaderboardPage from './pages/LeaderboardPage';
+import FamilyTreePage from './pages/FamilyTreePage';
 import AITutorPage from './pages/AITutorPage';
 import ParentDashboard from './pages/ParentDashboard';
 import TeacherDashboard from './pages/TeacherDashboard';
