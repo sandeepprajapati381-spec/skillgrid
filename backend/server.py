@@ -135,15 +135,26 @@ async def get_current_user(authorization: Optional[str] = Header(None), session_
         return None
     
     session = await db.user_sessions.find_one({"session_token": token})
-    if not session or datetime.fromisoformat(session['expires_at']) < datetime.now(timezone.utc):
+    if not session:
+        return None
+    
+    # Handle expires_at which could be string or datetime
+    expires_at = session['expires_at']
+    if isinstance(expires_at, str):
+        expires_at = datetime.fromisoformat(expires_at)
+    
+    if expires_at < datetime.now(timezone.utc):
         return None
     
     user_doc = await db.users.find_one({"id": session["user_id"]}, {"_id": 0})
     if not user_doc:
         return None
     
+    # Handle created_at which could be string or datetime
     if isinstance(user_doc.get('created_at'), str):
         user_doc['created_at'] = datetime.fromisoformat(user_doc['created_at'])
+    elif not isinstance(user_doc.get('created_at'), datetime):
+        user_doc['created_at'] = datetime.now(timezone.utc)
     
     return User(**user_doc)
 
