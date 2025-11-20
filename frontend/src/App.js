@@ -4,6 +4,8 @@ import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { getCurrentUser, processSessionId } from './utils/auth';
 import { Toaster } from './components/ui/sonner';
 import LandingPage from './pages/LandingPage';
+import RoleSelectionPage from './pages/RoleSelectionPage';
+import StudentOnboardingPage from './pages/StudentOnboardingPage';
 import StudentDashboard from './pages/StudentDashboard';
 import GamePage from './pages/GamePage';
 import LeaderboardPage from './pages/LeaderboardPage';
