@@ -38,7 +38,7 @@ class User(BaseModel):
     email: str
     name: str
     picture: Optional[str] = None
-    role: str  # student, parent, teacher, admin
+    role: Optional[str] = None  # student, parent, teacher, admin
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
 
 class UserSession(BaseModel):
