@@ -218,7 +218,10 @@ async def get_me(authorization: Optional[str] = Header(None), session_token: Opt
     user = await get_current_user(authorization, session_token)
     if not user:
         raise HTTPException(status_code=401, detail="Not authenticated")
-    return user
+    
+    user_dict = user.model_dump()
+    user_dict['created_at'] = user_dict['created_at'].isoformat()
+    return user_dict
 
 @api_router.post("/auth/logout")
 async def logout(response: Response, authorization: Optional[str] = Header(None), session_token: Optional[str] = Cookie(None)):
