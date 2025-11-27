@@ -15,7 +15,9 @@ const Home = () => {
         <div className="container">
           <div className="hero-content">
             <div className="ink-flow-animation"></div>
-            <h1 className="hero-large">Where Thought Becomes Ink</h1>
+            <h1 className="hero-large">
+              Where Thought Becomes <span className="hero-ink">Ink</span>
+            </h1>
             <p className="hero-subtitle">
               Premium educational publishing designed for creative minds.
               Transform learning through thoughtful content and elegant design.
