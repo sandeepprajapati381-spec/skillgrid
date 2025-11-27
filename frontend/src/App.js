@@ -12,6 +12,7 @@ import Checkout from './pages/Checkout';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import AdminDashboard from './pages/AdminDashboard';
+import AdminLogin from './pages/AdminLogin';
 
 function App() {
   return (
@@ -19,7 +20,10 @@ function App() {
       <BrowserRouter>
         <div className="App">
           <Routes>
-            {/* Admin Routes - No Header/Footer */}
+            {/* Admin Login - No Header/Footer */}
+            <Route path="/admin/login" element={<AdminLogin />} />
+            
+            {/* Admin Dashboard - No Header/Footer */}
             <Route path="/admin/*" element={<AdminDashboard />} />
             
             {/* Public Routes - With Header/Footer */}
