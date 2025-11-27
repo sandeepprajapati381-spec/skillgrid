@@ -673,10 +673,24 @@ body {
   max-width: 800px;
   margin: 0 auto;
   text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
 .hero-content h1 {
   margin-bottom: var(--space-md);
+  position: relative;
+}
+
+.hero-content h1::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(106, 90, 205, 0.3) 20%, rgba(44, 62, 80, 0.5) 50%, rgba(106, 90, 205, 0.3) 80%, transparent 100%);
 }
 
 .hero-subtitle {
