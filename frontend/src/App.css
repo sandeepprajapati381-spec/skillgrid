@@ -417,8 +417,30 @@ body {
 }
 
 .footer-logo {
-  font-size: 24px;
+  font-size: 28px;
   margin-bottom: var(--space-sm);
+  display: flex;
+  align-items: center;
+  gap: 0px;
+  letter-spacing: -0.02em;
+}
+
+.footer-logo .logo-think {
+  font-weight: 400;
+  font-family: 'Crimson Text', serif;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+.footer-logo .logo-ink {
+  font-weight: 600;
+  font-style: italic;
+  font-family: 'Crimson Text', serif;
+  background: linear-gradient(135deg, #2c3e50 0%, #546e7a 50%, #6a5acd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 0.02em;
 }
 
 .footer-tagline {
