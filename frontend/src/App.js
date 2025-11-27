@@ -13,6 +13,12 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminLogin from './pages/AdminLogin';
+import AdminOrders from './pages/AdminOrders';
+import AdminProducts from './pages/AdminProducts';
+import AdminCustomers from './pages/AdminCustomers';
+import AdminAnalytics from './pages/AdminAnalytics';
+import AdminMarketing from './pages/AdminMarketing';
+import AdminSettings from './pages/AdminSettings';
 
 function App() {
   return (
@@ -23,8 +29,14 @@ function App() {
             {/* Admin Login - No Header/Footer */}
             <Route path="/admin/login" element={<AdminLogin />} />
             
-            {/* Admin Dashboard - No Header/Footer */}
-            <Route path="/admin/*" element={<AdminDashboard />} />
+            {/* Admin Routes - No Header/Footer */}
+            <Route path="/admin" element={<AdminDashboard />} />
+            <Route path="/admin/orders" element={<AdminOrders />} />
+            <Route path="/admin/products" element={<AdminProducts />} />
+            <Route path="/admin/customers" element={<AdminCustomers />} />
+            <Route path="/admin/analytics" element={<AdminAnalytics />} />
+            <Route path="/admin/marketing" element={<AdminMarketing />} />
+            <Route path="/admin/settings" element={<AdminSettings />} />
             
             {/* Public Routes - With Header/Footer */}
             <Route path="/*" element={
