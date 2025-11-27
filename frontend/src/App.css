@@ -82,6 +82,17 @@ body {
   font-family: 'Crimson Text', serif;
 }
 
+.hero-ink {
+  font-style: italic;
+  font-weight: 600;
+  background: linear-gradient(135deg, #2c3e50 0%, #546e7a 30%, #6a5acd 60%, #c9a961 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  position: relative;
+  display: inline-block;
+}
+
 .hero-medium {
   font-size: 36px;
   font-weight: 400;
