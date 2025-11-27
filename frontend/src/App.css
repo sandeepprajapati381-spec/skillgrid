@@ -2345,6 +2345,355 @@ a.info-value:hover {
   font-size: 13px;
 }
 
+/* ========================================
+   ADMIN LOGIN PAGE
+   ======================================== */
+
+.admin-login-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Left Half - Visual */
+.admin-login-visual {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+.admin-login-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-login-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(26, 35, 50, 0.6) 0%, rgba(44, 62, 80, 0.4) 100%);
+}
+
+.admin-login-visual-content {
+  position: absolute;
+  bottom: 80px;
+  left: 60px;
+  right: 60px;
+  z-index: 2;
+}
+
+.visual-quote {
+  color: #ffffff;
+}
+
+.quote-text {
+  font-size: 28px;
+  font-family: 'Crimson Text', serif;
+  font-style: italic;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  font-weight: 400;
+}
+
+.quote-author {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: 'Inter', sans-serif;
+}
+
+/* Right Half - Login Form */
+.admin-login-form-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fafaf8;
+  padding: 40px;
+}
+
+.admin-login-form-container {
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Logo */
+.admin-login-logo {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 400;
+  margin-bottom: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.login-logo-thought {
+  font-family: 'Crimson Text', serif;
+  color: #1a2332;
+  font-weight: 400;
+}
+
+.login-logo-to {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px;
+  color: #6b7280;
+  font-weight: 300;
+}
+
+.login-logo-ink {
+  font-family: 'Crimson Text', serif;
+  font-style: italic;
+  font-weight: 600;
+  background: linear-gradient(135deg, #1a2332 0%, #2c3e50 50%, #5b7a9a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Welcome Header */
+.admin-login-header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.login-title {
+  font-size: 32px;
+  font-weight: 500;
+  color: #1a2332;
+  margin-bottom: 8px;
+  font-family: 'Crimson Text', serif;
+}
+
+.login-subtitle {
+  font-size: 16px;
+  color: #6b7280;
+  font-weight: 400;
+}
+
+/* Login Form */
+.admin-login-form {
+  margin-bottom: 32px;
+}
+
+.login-form-field {
+  margin-bottom: 24px;
+}
+
+.login-label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #1a2332;
+  margin-bottom: 8px;
+}
+
+.login-input {
+  width: 100%;
+  padding: 14px 16px;
+  font-size: 15px;
+  font-family: 'Inter', sans-serif;
+  color: #1a2332;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 0px;
+  transition: all 0.2s ease;
+}
+
+.login-input:focus {
+  outline: none;
+  border-color: #1a2332;
+  box-shadow: 0 0 0 3px rgba(26, 35, 50, 0.1);
+}
+
+.login-input::placeholder {
+  color: #9ca3af;
+}
+
+.login-password-wrapper {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 4px;
+  transition: color 0.2s ease;
+}
+
+.password-toggle:hover {
+  color: #1a2332;
+}
+
+/* Form Options */
+.login-form-options {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.remember-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #4b5563;
+  cursor: pointer;
+}
+
+.remember-checkbox input[type=\"checkbox\"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  border: 1px solid #d1d5db;
+}
+
+.forgot-password-link {
+  font-size: 14px;
+  color: #5b7a9a;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.forgot-password-link:hover {
+  color: #1a2332;
+}
+
+/* Submit Button */
+.login-submit-button {
+  width: 100%;
+  padding: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #ffffff;
+  background: #1a2332;
+  border: none;
+  border-radius: 0px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.login-submit-button:hover:not(:disabled) {
+  background: #2c3e50;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(26, 35, 50, 0.3);
+}
+
+.login-submit-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.login-submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Footer */
+.admin-login-footer {
+  text-align: center;
+  padding-top: 24px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.login-footer-text {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.login-footer-link {
+  color: #5b7a9a;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.login-footer-link:hover {
+  color: #1a2332;
+}
+
+/* Login Page Responsive */
+@media (max-width: 1024px) {
+  .admin-login-container {
+    flex-direction: column;
+  }
+
+  .admin-login-visual {
+    height: 40vh;
+  }
+
+  .admin-login-visual-content {
+    bottom: 40px;
+    left: 40px;
+    right: 40px;
+  }
+
+  .quote-text {
+    font-size: 22px;
+  }
+
+  .admin-login-form-wrapper {
+    flex: 1;
+    padding: 32px 24px;
+  }
+
+  .login-title {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-login-visual {
+    height: 30vh;
+  }
+
+  .admin-login-visual-content {
+    bottom: 24px;
+    left: 24px;
+    right: 24px;
+  }
+
+  .quote-text {
+    font-size: 18px;
+  }
+
+  .admin-login-form-wrapper {
+    padding: 24px 16px;
+  }
+
+  .admin-login-logo {
+    font-size: 28px;
+    margin-bottom: 32px;
+  }
+
+  .login-title {
+    font-size: 24px;
+  }
+
+  .login-subtitle {
+    font-size: 14px;
+  }
+
+  .login-form-options {
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+  }
+}
+
 /* Admin Responsive */
 @media (max-width: 1024px) {
   .admin-sidebar {
