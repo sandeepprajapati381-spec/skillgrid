@@ -729,8 +729,83 @@ body {
   position: relative;
 }
 
+/* Brand Family Section */
+.brand-family {
+  margin-bottom: var(--space-xl);
+  text-align: center;
+}
+
+.family-label {
+  display: block;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.brand-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: var(--space-md);
+}
+
+.brand-think {
+  font-size: 36px;
+  font-family: 'Crimson Text', serif;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.think-th {
+  color: var(--text-primary);
+}
+
+.think-ink-subtle {
+  background: linear-gradient(135deg, #2c3e50 0%, #546e7a 50%, #6a5acd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-style: italic;
+  position: relative;
+}
+
+.brand-separator {
+  font-size: 24px;
+  color: var(--text-light);
+  font-weight: 300;
+}
+
+.brand-myplubo {
+  font-size: 28px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.brand-myplubo:after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #2c3e50 0%, #c9a961 100%);
+  transition: width 0.3s ease;
+}
+
+.brand-myplubo:hover:after {
+  width: 100%;
+}
+
 .hero-content {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
   text-align: center;
   position: relative;
@@ -751,6 +826,84 @@ body {
   width: 80px;
   height: 2px;
   background: linear-gradient(90deg, transparent 0%, rgba(106, 90, 205, 0.3) 20%, rgba(44, 62, 80, 0.5) 50%, rgba(106, 90, 205, 0.3) 80%, transparent 100%);
+}
+
+/* Trust Badges */
+.trust-badges {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  margin: var(--space-xl) 0;
+  flex-wrap: wrap;
+}
+
+.trust-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border-light);
+  border-radius: 0px;
+  transition: transform 0.2s ease;
+}
+
+.trust-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.trust-icon {
+  font-size: 20px;
+}
+
+.trust-item span {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+/* Payment Methods */
+.payment-methods {
+  margin-top: var(--space-xl);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.payment-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.payment-icons {
+  display: flex;
+  gap: 8px;
+}
+
+.payment-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  border-radius: 0px;
+  font-size: 18px;
+}
+
+.payment-text {
+  font-size: 12px;
+  color: var(--text-light);
 }
 
 .hero-subtitle {
