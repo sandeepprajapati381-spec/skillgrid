@@ -9,9 +9,13 @@ const Footer = () => {
         <div className="footer-grid">
           {/* Brand */}
           <div className="footer-section">
-            <div className="footer-logo">
-              <span className="logo-think">Th</span>
-              <span className="logo-ink">ink</span>
+            <div className="footer-brand">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_thoughttoink/artifacts/lik210rq_Logo%20%285%29.png" 
+                alt="Mathemystic Innovations"
+                className="footer-logo-image"
+              />
+              <div className="footer-brand-text">Mathemystic Innovations</div>
             </div>
             <p className="footer-tagline">Where Thought Becomes Ink</p>
             <p className="footer-description">
