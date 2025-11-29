@@ -13,21 +13,12 @@ const Header = () => {
 
   return (
     <>
-      {/* Top Bar with MYplubo link */}
+      {/* Top Promotional Bar */}
       <div className="top-bar">
         <div className="container">
           <div className="top-bar-content">
-            <a 
-              href="https://myplubo.com" 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="myplubo-link blink-animation"
-            >
-              Visit MYplubo →
-            </a>
-            <div className="top-bar-right">
-              <span className="top-bar-text">Premium Educational Products</span>
-            </div>
+            <span className="top-bar-text">Premium Educational Products by Mathemystic Innovations</span>
+            <span className="top-bar-text">📦 Free Delivery on orders above ₹500</span>
           </div>
         </div>
       </div>
@@ -54,6 +45,14 @@ const Header = () => {
               <Link to="/about" className="navigation-link">About Us</Link>
               <Link to="/shop" className="navigation-link">Shop by Grade</Link>
               <Link to="/shop" className="navigation-link">Shop by Subject</Link>
+              <a 
+                href="https://www.myplubo.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="navigation-link myplubo-header-link"
+              >
+                MYplubo
+              </a>
               <Link to="/contact" className="navigation-link">Contact</Link>
             </nav>
 
