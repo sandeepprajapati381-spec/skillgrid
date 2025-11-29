@@ -10,11 +10,34 @@ const Home = () => {
 
   return (
     <div className="home-page">
+      {/* Promotional Banner */}
+      <div className="promo-banner">
+        <div className="container">
+          <div className="promo-content">
+            <span className="promo-tag">Limited Time Offer</span>
+            <span className="promo-text">Use code <strong>SCHOOL2025</strong> for 20% off on all books</span>
+            <span className="promo-badge">FREE DELIVERY on orders above ₹500</span>
+          </div>
+        </div>
+      </div>
+
       {/* Hero Section */}
       <section className="hero-section">
         <div className="container">
           <div className="hero-content">
             <div className="ink-flow-animation"></div>
+            <div className="brand-family">
+              <span className="family-label">A Product of Excellence</span>
+              <div className="brand-logos">
+                <div className="brand-think">
+                  <span className="think-th">Th</span><span className="think-ink-subtle">ink</span>
+                </div>
+                <span className="brand-separator">×</span>
+                <a href="https://myplubo.com" target="_blank" rel="noopener noreferrer" className="brand-myplubo">
+                  MYplubo
+                </a>
+              </div>
+            </div>
             <h1 className="hero-large">
               Where Thought Becomes <span className="hero-ink">Ink</span>
             </h1>
@@ -22,6 +45,27 @@ const Home = () => {
               Premium educational publishing designed for creative minds.
               Transform learning through thoughtful content and elegant design.
             </p>
+            
+            {/* Trust Badges */}
+            <div className="trust-badges">
+              <div className="trust-item">
+                <div className="trust-icon">📦</div>
+                <span>Free Delivery</span>
+              </div>
+              <div className="trust-item">
+                <div className="trust-icon">✓</div>
+                <span>Secure Payment</span>
+              </div>
+              <div className="trust-item">
+                <div className="trust-icon">↺</div>
+                <span>Easy Returns</span>
+              </div>
+              <div className="trust-item">
+                <div className="trust-icon">★</div>
+                <span>Premium Quality</span>
+              </div>
+            </div>
+
             <div className="hero-actions">
               <button className="btn-primary" onClick={() => navigate('/shop')}>
                 Explore Our Books
@@ -30,6 +74,18 @@ const Home = () => {
               <button className="btn-secondary" onClick={() => navigate('/about')}>
                 Learn Our Story
               </button>
+            </div>
+
+            {/* Payment Methods */}
+            <div className="payment-methods">
+              <span className="payment-label">We Accept:</span>
+              <div className="payment-icons">
+                <div className="payment-icon">💳</div>
+                <div className="payment-icon">🏦</div>
+                <div className="payment-icon">📱</div>
+                <div className="payment-icon">💵</div>
+              </div>
+              <span className="payment-text">Credit/Debit • UPI • Wallets • COD</span>
             </div>
           </div>
         </div>
