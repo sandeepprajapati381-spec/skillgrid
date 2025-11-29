@@ -563,31 +563,24 @@ body {
   margin-bottom: var(--space-sm);
 }
 
-.footer-logo {
-  font-size: 28px;
-  margin-bottom: var(--space-sm);
+.footer-brand {
   display: flex;
   align-items: center;
-  gap: 0px;
-  letter-spacing: -0.02em;
+  gap: 12px;
+  margin-bottom: var(--space-sm);
 }
 
-.footer-logo .logo-think {
-  font-weight: 400;
-  font-family: 'Crimson Text', serif;
-  letter-spacing: 0.05em;
-  color: var(--text-primary);
+.footer-logo-image {
+  height: 40px;
+  width: auto;
+  object-fit: contain;
 }
 
-.footer-logo .logo-ink {
+.footer-brand-text {
+  font-size: 18px;
   font-weight: 600;
-  font-style: italic;
-  font-family: 'Crimson Text', serif;
-  background: linear-gradient(135deg, #2c3e50 0%, #546e7a 50%, #6a5acd 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
 }
 
 .footer-tagline {
