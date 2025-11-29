@@ -527,6 +527,19 @@ body {
   font-size: 16px;
   padding: 12px 0;
   border-bottom: 1px solid var(--border-subtle);
+  background: none;
+  border-left: none;
+  border-right: none;
+  border-top: none;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mobile-nav-divider {
+  height: 1px;
+  background: var(--border-medium);
+  margin: 8px 0;
 }
 
 /* ========================================
