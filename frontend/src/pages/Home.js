@@ -221,6 +221,77 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Special Offers Section */}
+      <section className="section-padding special-offers-section">
+        <div className="container">
+          <h2 className="heading-1 section-title">Special Offers</h2>
+          <div className="offers-grid">
+            <div className="offer-card highlight">
+              <div className="offer-badge">Best Deal</div>
+              <h3 className="heading-2">Bundle & Save</h3>
+              <p className="body-regular">Buy 3 books, get 25% off + FREE shipping</p>
+              <div className="offer-code">
+                <span className="code-label">Code:</span>
+                <code className="discount-code-display">BUNDLE25</code>
+              </div>
+              <button className="btn-primary" onClick={() => navigate('/shop')}>
+                Shop Bundles
+                <ArrowRight size={16} />
+              </button>
+            </div>
+
+            <div className="offer-card">
+              <h3 className="heading-3">New Customer?</h3>
+              <p className="body-regular">Get 15% off your first order</p>
+              <div className="offer-code">
+                <code className="discount-code-display">WELCOME15</code>
+              </div>
+            </div>
+
+            <div className="offer-card">
+              <h3 className="heading-3">Free Delivery</h3>
+              <p className="body-regular">On all orders above ₹500</p>
+              <div className="free-badge">No Code Needed</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Payment & Security Section */}
+      <section className="section-padding payment-security-section">
+        <div className="container">
+          <h2 className="heading-1 section-title">Safe & Secure Shopping</h2>
+          <div className="payment-security-grid">
+            <div className="security-card">
+              <div className="security-icon">🔒</div>
+              <h3 className="heading-3">Secure Payments</h3>
+              <p className="body-small">256-bit SSL encryption for all transactions</p>
+            </div>
+            <div className="security-card">
+              <div className="security-icon">✓</div>
+              <h3 className="heading-3">Trusted Gateways</h3>
+              <p className="body-small">Razorpay & Stripe certified</p>
+            </div>
+            <div className="security-card">
+              <div className="security-icon">💳</div>
+              <h3 className="heading-3">Multiple Options</h3>
+              <p className="body-small">Credit/Debit, UPI, Wallets, COD</p>
+            </div>
+          </div>
+          
+          <div className="payment-logos">
+            <div className="payment-logo-item">Visa</div>
+            <div className="payment-logo-item">Mastercard</div>
+            <div className="payment-logo-item">RuPay</div>
+            <div className="payment-logo-item">UPI</div>
+            <div className="payment-logo-item">Paytm</div>
+            <div className="payment-logo-item">PhonePe</div>
+            <div className="payment-logo-item">Google Pay</div>
+            <div className="payment-logo-item">COD</div>
+          </div>
+        </div>
+      </section>
+
       {/* CTA Section */}
       <section className="section-padding cta-section">
         <div className="container">
@@ -229,7 +300,10 @@ const Home = () => {
             <p className="body-large">
               Join thousands of families who trust Think for exceptional educational content
             </p>
-            <button className="btn-primary" onClick={() => navigate('/shop')}>
+            <div className="cta-highlight">
+              <span className="cta-discount">Use SCHOOL2025 for 20% OFF</span>
+            </div>
+            <button className="btn-primary btn-large" onClick={() => navigate('/shop')}>
               Browse All Books
               <ArrowRight size={16} />
             </button>
