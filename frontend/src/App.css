@@ -3862,6 +3862,12 @@ input:checked + .toggle-slider:before {
     padding: 0 16px;
   }
 
+  .promo-content {
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+  }
+
   .hero-large {
     font-size: 32px;
   }
@@ -3884,6 +3890,30 @@ input:checked + .toggle-slider:before {
 
   .grid-product-showcase {
     grid-template-columns: 1fr;
+  }
+
+  .brand-logos {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .brand-separator {
+    transform: rotate(90deg);
+  }
+
+  .trust-badges {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .trust-item {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+
+  .payment-methods {
+    flex-direction: column;
+    gap: 12px;
   }
 
   .hero-actions {
@@ -3910,6 +3940,20 @@ input:checked + .toggle-slider:before {
 
   .mission-grid {
     grid-template-columns: 1fr;
+  }
+
+  .offers-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .payment-logos {
+    gap: 12px;
+  }
+
+  .payment-logo-item {
+    min-width: 80px;
+    font-size: 12px;
+    padding: 8px 12px;
   }
 
   .section-header {
@@ -3947,5 +3991,10 @@ input:checked + .toggle-slider:before {
   .quantity-selector {
     width: 100%;
     justify-content: space-between;
+  }
+
+  .cta-discount::before,
+  .cta-discount::after {
+    display: none;
   }
 }
