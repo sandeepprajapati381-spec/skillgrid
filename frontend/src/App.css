@@ -269,50 +269,115 @@ body {
 /* ========================================
    Header & Navigation
    ======================================== */
+
+/* Top Bar */
+.top-bar {
+  background: #1a2332;
+  padding: 8px 0;
+  border-bottom: 2px solid #c9a961;
+}
+
+.top-bar-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.myplubo-link {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 6px 16px;
+  background: rgba(201, 169, 97, 0.2);
+  border-radius: 0px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.myplubo-link:hover {
+  background: rgba(201, 169, 97, 0.4);
+  transform: translateX(2px);
+}
+
+.blink-animation {
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 50%, 100% { opacity: 1; }
+  25%, 75% { opacity: 0.7; }
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.top-bar-text {
+  color: #bcbbb4;
+  font-size: 13px;
+  font-weight: 400;
+}
+
 .navigation-header {
   background: var(--bg-primary);
   border-bottom: 1px solid var(--border-light);
-  padding: 20px 0;
+  padding: 16px 0;
   position: sticky;
   top: 0;
   z-index: 100;
   backdrop-filter: blur(12px);
-  background: rgba(255, 254, 242, 0.95);
+  background: rgba(255, 254, 242, 0.98);
 }
 
 .header-content {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 24px;
 }
 
-.navigation-logo {
-  font-size: 28px;
-  font-weight: 400;
-  color: var(--text-primary);
-  text-decoration: none;
+.navigation-logo-brand {
   display: flex;
   align-items: center;
-  gap: 0px;
+  gap: 16px;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+.navigation-logo-brand:hover {
+  opacity: 0.8;
+}
+
+.brand-logo-image {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
+.brand-name-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.brand-main {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
   letter-spacing: -0.02em;
 }
 
-.logo-think {
-  font-weight: 400;
-  font-family: 'Crimson Text', serif;
-  letter-spacing: 0.05em;
-}
-
-.logo-ink {
-  font-weight: 600;
+.brand-tagline {
+  font-size: 11px;
+  color: var(--text-secondary);
   font-style: italic;
   font-family: 'Crimson Text', serif;
-  background: linear-gradient(135deg, #2c3e50 0%, #546e7a 50%, #6a5acd 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  position: relative;
-  letter-spacing: 0.02em;
 }
 
 .navigation-menu {
