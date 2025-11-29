@@ -357,6 +357,9 @@ body {
   height: 50px;
   width: auto;
   object-fit: contain;
+  background: transparent;
+  mix-blend-mode: multiply;
+  filter: brightness(1.1);
 }
 
 .brand-name-text {
