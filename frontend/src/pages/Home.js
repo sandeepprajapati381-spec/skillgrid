@@ -26,18 +26,6 @@ const Home = () => {
         <div className="container">
           <div className="hero-content">
             <div className="ink-flow-animation"></div>
-            <div className="brand-family">
-              <span className="family-label">A Product of Excellence</span>
-              <div className="brand-logos">
-                <div className="brand-think">
-                  <span className="think-th">Th</span><span className="think-ink-subtle">ink</span>
-                </div>
-                <span className="brand-separator">×</span>
-                <a href="https://myplubo.com" target="_blank" rel="noopener noreferrer" className="brand-myplubo">
-                  MYplubo
-                </a>
-              </div>
-            </div>
             <h1 className="hero-large">
               Where Thought Becomes <span className="hero-ink">Ink</span>
             </h1>
