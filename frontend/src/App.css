@@ -1131,15 +1131,173 @@ body {
   color: var(--text-secondary);
 }
 
+/* Special Offers Section */
+.special-offers-section {
+  background: var(--bg-secondary);
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--space-lg);
+}
+
+.offer-card {
+  background: var(--bg-primary);
+  border: 2px solid var(--border-light);
+  padding: var(--space-xl);
+  text-align: center;
+  position: relative;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.offer-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.offer-card.highlight {
+  background: linear-gradient(135deg, rgba(44, 62, 80, 0.05) 0%, rgba(106, 90, 205, 0.05) 100%);
+  border-color: #2c3e50;
+  border-width: 3px;
+}
+
+.offer-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2c3e50;
+  color: #ffffff;
+  padding: 4px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.offer-card h3 {
+  margin-bottom: var(--space-sm);
+  color: var(--text-primary);
+}
+
+.offer-card p {
+  margin-bottom: var(--space-md);
+  color: var(--text-secondary);
+}
+
+.offer-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: var(--space-lg);
+}
+
+.code-label {
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.discount-code-display {
+  background: #f6f5e8;
+  border: 2px dashed #2c3e50;
+  padding: 8px 16px;
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  font-weight: 700;
+  color: #2c3e50;
+  letter-spacing: 1px;
+}
+
+.free-badge {
+  display: inline-block;
+  background: #d1fae5;
+  color: #065f46;
+  padding: 6px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 0px;
+}
+
+/* Payment & Security Section */
+.payment-security-section {
+  background: var(--bg-primary);
+}
+
+.payment-security-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+}
+
+.security-card {
+  text-align: center;
+  padding: var(--space-lg);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.security-icon {
+  font-size: 40px;
+  margin-bottom: var(--space-md);
+}
+
+.security-card h3 {
+  margin-bottom: var(--space-sm);
+}
+
+.payment-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding: var(--space-xl);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: 0px;
+}
+
+.payment-logo-item {
+  padding: 12px 20px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  border-radius: 0px;
+  min-width: 100px;
+  text-align: center;
+}
+
 /* CTA Section */
 .cta-section {
-  background: var(--bg-secondary);
+  background: linear-gradient(135deg, rgba(44, 62, 80, 0.03) 0%, rgba(106, 90, 205, 0.03) 100%);
   text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(106, 90, 205, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
 }
 
 .cta-content {
   max-width: 700px;
   margin: 0 auto;
+  position: relative;
+  z-index: 2;
 }
 
 .cta-content h2 {
@@ -1147,8 +1305,48 @@ body {
 }
 
 .cta-content p {
-  margin-bottom: var(--space-xl);
+  margin-bottom: var(--space-md);
   color: var(--text-secondary);
+}
+
+.cta-highlight {
+  margin-bottom: var(--space-xl);
+}
+
+.cta-discount {
+  display: inline-block;
+  background: linear-gradient(135deg, #2c3e50 0%, #1a2332 100%);
+  color: #ffffff;
+  padding: 12px 32px;
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 0px;
+  letter-spacing: 0.5px;
+  position: relative;
+}
+
+.cta-discount::before {
+  content: '🎉';
+  position: absolute;
+  left: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+}
+
+.cta-discount::after {
+  content: '🎉';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+}
+
+.btn-large {
+  padding: 20px 40px;
+  font-size: 16px;
+  min-width: 220px;
 }
 
 /* ========================================
