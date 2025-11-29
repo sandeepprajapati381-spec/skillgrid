@@ -280,41 +280,8 @@ body {
 .top-bar-content {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-}
-
-.myplubo-link {
-  color: #ffffff;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 600;
-  padding: 6px 16px;
-  background: rgba(201, 169, 97, 0.2);
-  border-radius: 0px;
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.myplubo-link:hover {
-  background: rgba(201, 169, 97, 0.4);
-  transform: translateX(2px);
-}
-
-.blink-animation {
-  animation: blink 2s ease-in-out infinite;
-}
-
-@keyframes blink {
-  0%, 50%, 100% { opacity: 1; }
-  25%, 75% { opacity: 0.7; }
-}
-
-.top-bar-right {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  justify-content: center;
+  gap: 32px;
 }
 
 .top-bar-text {
