@@ -103,17 +103,21 @@ const Header = () => {
                   <div className="user-dropdown">
                     {isLoggedIn ? (
                       <>
-                        <Link to="/account" className="dropdown-item">My Account</Link>
-                        <Link to="/orders" className="dropdown-item">My Orders</Link>
-                        <button onClick={() => setIsLoggedIn(false)} className="dropdown-item">Logout</button>
+                        <div className="dropdown-item user-info-dropdown">
+                          <User size={16} />
+                          <span>{currentUser?.name}</span>
+                        </div>
+                        <Link to="/account" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>My Account</Link>
+                        <Link to="/orders" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>My Orders</Link>
+                        <button onClick={handleLogout} className="dropdown-item">Logout</button>
                       </>
                     ) : (
                       <>
-                        <Link to="/login" className="dropdown-item">
+                        <Link to="/login" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>
                           <LogIn size={16} />
                           Sign In
                         </Link>
-                        <Link to="/register" className="dropdown-item">Create Account</Link>
+                        <Link to="/register" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>Create Account</Link>
                       </>
                     )}
                   </div>
