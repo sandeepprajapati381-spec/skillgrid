@@ -67,7 +67,6 @@ function App() {
           </Routes>
         </div>
       </BrowserRouter>
-        </BrowserRouter>
       </CartProvider>
     </AuthProvider>
   );
