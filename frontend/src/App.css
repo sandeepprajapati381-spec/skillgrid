@@ -1362,6 +1362,154 @@ body {
   color: var(--text-secondary);
 }
 
+/* Announcement Banner */
+.announcement-banner {
+  background: linear-gradient(135deg, #2c3e50 0%, #1a2332 100%);
+  padding: 48px 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.announcement-banner::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -20%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(201, 169, 97, 0.15) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.announcement-banner::after {
+  content: '';
+  position: absolute;
+  bottom: -30%;
+  left: -15%;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(106, 90, 205, 0.12) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(60px);
+}
+
+.announcement-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 48px;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.announcement-left {
+  color: #ffffff;
+}
+
+.announcement-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  background: rgba(201, 169, 97, 0.2);
+  border: 1px solid rgba(201, 169, 97, 0.4);
+  color: #c9a961;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  border-radius: 0px;
+  letter-spacing: 0.5px;
+}
+
+.announcement-title {
+  font-size: 36px;
+  font-weight: 600;
+  font-family: 'Crimson Text', serif;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.announcement-text {
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 600px;
+}
+
+.announcement-right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 0px;
+}
+
+.discount-highlight {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 24px;
+  background: #c9a961;
+  border-radius: 50%;
+  width: 120px;
+  height: 120px;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(201, 169, 97, 0.4);
+}
+
+.discount-percent {
+  font-size: 42px;
+  font-weight: 700;
+  color: #1a2332;
+  line-height: 1;
+  font-family: 'Inter', sans-serif;
+}
+
+.discount-label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a2332;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-announcement {
+  background: #c9a961;
+  color: #1a2332;
+  border: none;
+  padding: 16px 36px;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  border-radius: 0px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: 100%;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(201, 169, 97, 0.3);
+}
+
+.btn-announcement:hover {
+  background: #b8935a;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(201, 169, 97, 0.5);
+}
+
+.offer-validity {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.7);
+  text-align: center;
+  font-style: italic;
+}
+
 /* Company Products Showcase */
 .products-showcase-section {
   background: var(--bg-primary);
