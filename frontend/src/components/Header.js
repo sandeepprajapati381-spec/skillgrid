@@ -34,8 +34,11 @@ const Header = () => {
                 className="brand-logo-image"
               />
               <div className="brand-name-text">
-                <span className="brand-main">Mathemystic Innovations</span>
-                <span className="brand-tagline">Where Thought Becomes Ink</span>
+                <span className="company-name">Mathemystic Innovations</span>
+                <div className="product-brand">
+                  <span className="product-think">Th<span className="ink-gradient">ink</span></span>
+                  <span className="product-slogan">Where Thought Becomes Ink</span>
+                </div>
               </div>
             </Link>
 
