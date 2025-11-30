@@ -1333,6 +1333,124 @@ body {
   color: var(--text-secondary);
 }
 
+/* Company Products Showcase */
+.products-showcase-section {
+  background: var(--bg-primary);
+}
+
+.company-products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+  gap: var(--space-xl);
+  margin-top: var(--space-xl);
+}
+
+.company-product-card {
+  background: var(--bg-secondary);
+  border: 2px solid var(--border-light);
+  padding: var(--space-xl);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.company-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.company-product-card.featured {
+  border-color: #2c3e50;
+  border-width: 3px;
+  background: linear-gradient(135deg, rgba(44, 62, 80, 0.03) 0%, rgba(106, 90, 205, 0.03) 100%);
+}
+
+.product-card-badge {
+  position: absolute;
+  top: -12px;
+  right: 24px;
+  background: #2c3e50;
+  color: #ffffff;
+  padding: 4px 16px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.product-card-header {
+  margin-bottom: var(--space-lg);
+  text-align: center;
+}
+
+.product-title-large {
+  font-size: 42px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: 'Crimson Text', serif;
+  margin-bottom: var(--space-xs);
+}
+
+.product-ink-gradient {
+  font-style: italic;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2c3e50 0%, #546e7a 50%, #6a5acd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.product-tagline {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-style: italic;
+  font-family: 'Crimson Text', serif;
+}
+
+.product-card-image {
+  width: 100%;
+  height: 280px;
+  margin-bottom: var(--space-lg);
+  overflow: hidden;
+  border: 1px solid var(--border-light);
+}
+
+.product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.company-product-card:hover .product-card-image img {
+  transform: scale(1.05);
+}
+
+.product-card-content {
+  margin-bottom: var(--space-lg);
+}
+
+.product-description {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-md);
+}
+
+.product-features-list {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.feature-tag {
+  padding: 6px 12px;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  font-size: 13px;
+  color: var(--text-primary);
+  border-radius: 0px;
+}
+
 /* Special Offers Section */
 .special-offers-section {
   background: var(--bg-secondary);
