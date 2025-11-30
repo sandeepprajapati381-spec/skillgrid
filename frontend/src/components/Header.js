@@ -26,7 +26,7 @@ const Header = () => {
       <header className="navigation-header">
         <div className="container">
           <div className="header-content">
-            {/* Logo */}
+            {/* Logo - Company */}
             <Link to="/" className="navigation-logo-brand">
               <img 
                 src="https://customer-assets.emergentagent.com/job_thoughttoink/artifacts/lik210rq_Logo%20%285%29.png" 
@@ -35,10 +35,7 @@ const Header = () => {
               />
               <div className="brand-name-text">
                 <span className="company-name">Mathemystic Innovations</span>
-                <div className="product-brand">
-                  <span className="product-think">Th<span className="ink-gradient">ink</span></span>
-                  <span className="product-slogan">Where Thought Becomes Ink</span>
-                </div>
+                <span className="company-tagline">Educational Excellence</span>
               </div>
             </Link>
 
@@ -46,16 +43,28 @@ const Header = () => {
             <nav className="navigation-menu">
               <Link to="/" className="navigation-link">Home</Link>
               <Link to="/about" className="navigation-link">About Us</Link>
-              <Link to="/shop" className="navigation-link">Shop by Grade</Link>
-              <Link to="/shop" className="navigation-link">Shop by Subject</Link>
-              <a 
-                href="https://www.myplubo.com" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="navigation-link myplubo-header-link"
-              >
-                MYplubo
-              </a>
+              <div className="nav-dropdown">
+                <span className="navigation-link dropdown-trigger">Our Products</span>
+                <div className="dropdown-menu">
+                  <Link to="/shop" className="dropdown-item-nav">
+                    <div className="product-item-nav">
+                      <span className="product-name-nav">Think</span>
+                      <span className="product-desc-nav">Educational Books & Workbooks</span>
+                    </div>
+                  </Link>
+                  <a 
+                    href="https://www.myplubo.com" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="dropdown-item-nav"
+                  >
+                    <div className="product-item-nav">
+                      <span className="product-name-nav">MYplubo</span>
+                      <span className="product-desc-nav">Premium Learning Solutions</span>
+                    </div>
+                  </a>
+                </div>
+              </div>
               <Link to="/contact" className="navigation-link">Contact</Link>
             </nav>
 
