@@ -1006,7 +1006,7 @@ body {
   width: 100%;
 }
 
-.hero-content {
+.hero-content-elegant {
   max-width: 900px;
   margin: 0 auto;
   text-align: center;
@@ -1014,20 +1014,133 @@ body {
   z-index: 2;
 }
 
-.hero-content h1 {
-  margin-bottom: var(--space-md);
-  position: relative;
+.hero-badge {
+  display: inline-block;
+  padding: 8px 24px;
+  background: rgba(44, 62, 80, 0.08);
+  border: 1px solid rgba(44, 62, 80, 0.15);
+  color: #2c3e50;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: var(--space-lg);
+  border-radius: 0px;
 }
 
-.hero-content h1::after {
-  content: '';
-  position: absolute;
-  bottom: -20px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80px;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, rgba(106, 90, 205, 0.3) 20%, rgba(44, 62, 80, 0.5) 50%, rgba(106, 90, 205, 0.3) 80%, transparent 100%);
+.hero-title-elegant {
+  font-size: 72px;
+  font-weight: 300;
+  line-height: 1.1;
+  margin-bottom: var(--space-lg);
+  letter-spacing: -0.02em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-math {
+  font-family: 'Crimson Text', serif;
+  color: #2c3e50;
+  font-weight: 600;
+  font-style: italic;
+}
+
+.hero-mystic {
+  font-family: 'Crimson Text', serif;
+  background: linear-gradient(135deg, #2c3e50 0%, #546e7a 50%, #6a5acd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+  font-style: italic;
+}
+
+.hero-innovations {
+  font-family: 'Inter', sans-serif;
+  color: #4a4a4a;
+  font-weight: 300;
+  font-size: 48px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hero-decorative-line {
+  width: 120px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent 0%, #c9a961 20%, #2c3e50 50%, #c9a961 80%, transparent 100%);
+  margin: 0 auto var(--space-lg) auto;
+}
+
+.hero-subtitle-elegant {
+  font-size: 24px;
+  font-weight: 500;
+  color: #2c3e50;
+  font-family: 'Crimson Text', serif;
+  font-style: italic;
+  margin-bottom: var(--space-md);
+  letter-spacing: 0.02em;
+}
+
+.hero-description {
+  font-size: 17px;
+  line-height: 1.8;
+  color: #666666;
+  max-width: 650px;
+  margin: 0 auto var(--space-xxl) auto;
+}
+
+.hero-actions-elegant {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn-primary-elegant {
+  background: #2c3e50;
+  color: #ffffff;
+  border: none;
+  padding: 18px 36px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 0px;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(44, 62, 80, 0.2);
+}
+
+.btn-primary-elegant:hover {
+  background: #1a2332;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(44, 62, 80, 0.3);
+}
+
+.btn-secondary-elegant {
+  background: transparent;
+  color: #2c3e50;
+  border: 2px solid #2c3e50;
+  padding: 16px 36px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 0px;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.btn-secondary-elegant:hover {
+  background: #2c3e50;
+  color: #ffffff;
+  transform: translateY(-2px);
 }
 
 /* Trust Badges */
