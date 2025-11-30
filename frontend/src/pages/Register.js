@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 
 const Register = () => {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -23,7 +24,7 @@ const Register = () => {
     setError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
     setError('');
@@ -41,38 +42,36 @@ const Register = () => {
       return;
     }
 
-    // Check if email already exists
-    const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-    const existingUser = users.find(u => u.email === formData.email);
+    try {
+      const API_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
+      const response = await fetch(`${API_URL}/api/register`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          password: formData.password
+        }),
+      });
 
-    if (existingUser) {
-      setError('Email already registered');
-      setIsLoading(false);
-      return;
-    }
+      const data = await response.json();
 
-    // Mock registration - store in localStorage
-    setTimeout(() => {
-      const newUser = {
-        name: formData.name,
-        email: formData.email,
-        password: formData.password,
-        createdAt: new Date().toISOString()
-      };
+      if (!response.ok) {
+        throw new Error(data.detail || 'Registration failed');
+      }
 
-      users.push(newUser);
-      localStorage.setItem('registeredUsers', JSON.stringify(users));
-
-      // Auto login after registration
-      localStorage.setItem('currentUser', JSON.stringify({
-        email: newUser.email,
-        name: newUser.name
-      }));
-
-      setIsLoading(false);
+      // Store token and user data using AuthContext
+      login(data.access_token, data.user);
+      
+      // Navigate to home page
       navigate('/');
-      window.location.reload(); // Reload to update header
-    }, 1000);
+    } catch (err) {
+      setError(err.message || 'Registration failed. Please try again.');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
