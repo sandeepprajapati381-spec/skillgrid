@@ -17,15 +17,12 @@ const Footer = () => {
               />
               <div className="footer-brand-content">
                 <div className="footer-company-name">Mathemystic Innovations</div>
-                <div className="footer-product-brand">
-                  <span className="footer-think">Th<span className="footer-ink">ink</span></span>
-                  <span className="footer-slogan">Where Thought Becomes Ink</span>
-                </div>
+                <div className="footer-company-tagline">Educational Excellence</div>
               </div>
             </div>
             <p className="footer-description">
-              Premium educational publishing for discerning learners.
-              Transforming education through thoughtful content.
+              Leading educational solutions provider. Home to Think workbooks and MYplubo learning platform.
+              Transforming education through innovation and quality.
             </p>
           </div>
 
