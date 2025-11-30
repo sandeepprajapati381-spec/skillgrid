@@ -4354,6 +4354,28 @@ input:checked + .toggle-slider:before {
   }
 }
 
+@media (max-width: 1024px) {
+  .announcement-content {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    text-align: center;
+  }
+
+  .announcement-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .announcement-title {
+    font-size: 28px;
+  }
+
+  .announcement-text {
+    max-width: 100%;
+  }
+}
+
 @media (max-width: 640px) {
   .container {
     padding: 0 16px;
@@ -4363,6 +4385,27 @@ input:checked + .toggle-slider:before {
     flex-direction: column;
     gap: 8px;
     font-size: 12px;
+  }
+
+  .announcement-banner {
+    padding: 32px 0;
+  }
+
+  .announcement-title {
+    font-size: 24px;
+  }
+
+  .announcement-text {
+    font-size: 14px;
+  }
+
+  .discount-highlight {
+    width: 100px;
+    height: 100px;
+  }
+
+  .discount-percent {
+    font-size: 36px;
   }
 
   .hero-large {
