@@ -1031,23 +1031,16 @@ body {
 .hero-title-elegant {
   font-size: 72px;
   font-weight: 300;
-  line-height: 1.1;
+  line-height: 1.2;
   margin-bottom: var(--space-lg);
   letter-spacing: -0.02em;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
 }
 
-.hero-math {
-  font-family: 'Crimson Text', serif;
-  color: #2c3e50;
-  font-weight: 600;
-  font-style: italic;
-}
-
-.hero-mystic {
+.hero-mathemystic {
   font-family: 'Crimson Text', serif;
   background: linear-gradient(135deg, #2c3e50 0%, #546e7a 50%, #6a5acd 100%);
   -webkit-background-clip: text;
@@ -1055,6 +1048,7 @@ body {
   background-clip: text;
   font-weight: 700;
   font-style: italic;
+  font-size: 72px;
 }
 
 .hero-innovations {
