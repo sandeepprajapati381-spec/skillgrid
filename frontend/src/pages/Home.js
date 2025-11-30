@@ -79,28 +79,80 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Video Showcase Section */}
-      <section className="section-padding video-showcase">
+      {/* Our Products Section */}
+      <section className="section-padding products-showcase-section">
         <div className="container">
-          <div className="video-wrapper">
-            <div className="video-placeholder">
-              <div className="video-overlay">
-                <button className="video-play-button" aria-label="Play video">
-                  <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
-                    <circle cx="32" cy="32" r="32" fill="rgba(51, 51, 51, 0.8)" />
-                    <path d="M26 20L44 32L26 44V20Z" fill="#fffef2" />
-                  </svg>
-                </button>
+          <h2 className="heading-1 section-title">Our Products</h2>
+          <p className="section-subtitle">
+            Innovative educational solutions designed to make learning engaging and effective
+          </p>
+          
+          <div className="company-products-grid">
+            {/* Think Product */}
+            <div className="company-product-card featured">
+              <div className="product-card-badge">Featured</div>
+              <div className="product-card-header">
+                <h3 className="product-title-large">
+                  Th<span className="product-ink-gradient">ink</span>
+                </h3>
+                <p className="product-tagline">"Where Thought Becomes Ink"</p>
               </div>
-              <img
-                src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=1600&h=900&fit=crop"
-                alt="Think Educational Publishing Showcase"
-                className="video-thumbnail"
-              />
+              <div className="product-card-image">
+                <img
+                  src="https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=800&h=600&fit=crop"
+                  alt="Think Educational Books"
+                />
+              </div>
+              <div className="product-card-content">
+                <p className="product-description">
+                  Premium educational workbooks and activity books designed for grades KG to 10. 
+                  Concept-first learning with activity-based exercises, gamified content, and progressive skill development.
+                </p>
+                <div className="product-features-list">
+                  <div className="feature-tag">📚 Educational Workbooks</div>
+                  <div className="feature-tag">🎯 Grade KG-10</div>
+                  <div className="feature-tag">🎮 Gamified Learning</div>
+                </div>
+              </div>
+              <button className="btn-primary btn-full" onClick={() => navigate('/shop')}>
+                Explore Think Books
+                <ArrowRight size={16} />
+              </button>
             </div>
-            <p className="video-caption">
-              Discover how Think transforms education through innovative pedagogy and beautiful design
-            </p>
+
+            {/* MYplubo Product */}
+            <div className="company-product-card">
+              <div className="product-card-header">
+                <h3 className="product-title-large">MYplubo</h3>
+                <p className="product-tagline">Premium Learning Solutions</p>
+              </div>
+              <div className="product-card-image">
+                <img
+                  src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800&h=600&fit=crop"
+                  alt="MYplubo Learning Solutions"
+                />
+              </div>
+              <div className="product-card-content">
+                <p className="product-description">
+                  Comprehensive learning platform offering interactive courses, personalized learning paths, 
+                  and advanced educational tools for modern learners.
+                </p>
+                <div className="product-features-list">
+                  <div className="feature-tag">💻 Digital Platform</div>
+                  <div className="feature-tag">🎓 Interactive Courses</div>
+                  <div className="feature-tag">📈 Progress Tracking</div>
+                </div>
+              </div>
+              <a 
+                href="https://www.myplubo.com" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="btn-primary btn-full"
+              >
+                Visit MYplubo
+                <ArrowRight size={16} />
+              </a>
+            </div>
           </div>
         </div>
       </section>
