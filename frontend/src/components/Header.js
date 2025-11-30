@@ -9,7 +9,26 @@ const Header = () => {
   const { getCartCount } = useCart();
   const navigate = useNavigate();
   const cartCount = getCartCount();
-  const [isLoggedIn, setIsLoggedIn] = useState(false); // Mock authentication state
+  
+  // Check if user is logged in
+  const [currentUser, setCurrentUser] = useState(null);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+
+  React.useEffect(() => {
+    const user = localStorage.getItem('currentUser');
+    if (user) {
+      setCurrentUser(JSON.parse(user));
+      setIsLoggedIn(true);
+    }
+  }, []);
+
+  const handleLogout = () => {
+    localStorage.removeItem('currentUser');
+    setCurrentUser(null);
+    setIsLoggedIn(false);
+    setUserMenuOpen(false);
+    navigate('/');
+  };
 
   return (
     <>
