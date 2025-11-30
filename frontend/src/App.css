@@ -293,7 +293,7 @@ body {
 .navigation-header {
   background: var(--bg-primary);
   border-bottom: 1px solid var(--border-light);
-  padding: 20px 0;
+  padding: 24px 0;
   position: sticky;
   top: 0;
   z-index: 100;
