@@ -591,8 +591,8 @@ body {
 .footer-brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-bottom: var(--space-sm);
+  gap: 16px;
+  margin-bottom: var(--space-md);
 }
 
 .footer-logo-image {
@@ -604,11 +604,50 @@ body {
   filter: brightness(1.1);
 }
 
-.footer-brand-text {
-  font-size: 18px;
+.footer-brand-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-company-name {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.footer-product-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-think {
+  font-size: 24px;
   font-weight: 600;
   color: var(--text-primary);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Crimson Text', serif;
+}
+
+.footer-ink {
+  font-style: italic;
+  font-weight: 700;
+  background: linear-gradient(135deg, #2c3e50 0%, #546e7a 50%, #6a5acd 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.footer-slogan {
+  font-size: 11px;
+  color: var(--text-secondary);
+  font-style: italic;
+  font-family: 'Crimson Text', serif;
+  padding-left: 12px;
+  border-left: 1px solid var(--border-light);
 }
 
 .footer-tagline {
