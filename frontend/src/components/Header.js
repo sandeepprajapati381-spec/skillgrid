@@ -89,11 +89,11 @@ const Header = () => {
                 
                 {userMenuOpen && (
                   <div className="user-dropdown">
-                    {isLoggedIn ? (
+                    {isAuthenticated ? (
                       <>
                         <div className="dropdown-item user-info-dropdown">
                           <User size={16} />
-                          <span>{currentUser?.name}</span>
+                          <span>{user?.name}</span>
                         </div>
                         <Link to="/account" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>My Account</Link>
                         <Link to="/orders" className="dropdown-item" onClick={() => setUserMenuOpen(false)}>My Orders</Link>
