@@ -40,6 +40,10 @@ function App() {
             <Route path="/admin/marketing" element={<AdminMarketing />} />
             <Route path="/admin/settings" element={<AdminSettings />} />
             
+            {/* Auth Routes - No Header/Footer */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            
             {/* Public Routes - With Header/Footer */}
             <Route path="/*" element={
               <>
