@@ -24,56 +24,31 @@ const Home = () => {
       {/* Hero Section - Company */}
       <section className="hero-section">
         <div className="container">
-          <div className="hero-content">
+          <div className="hero-content-elegant">
             <div className="ink-flow-animation"></div>
-            <h1 className="hero-large">
-              Mathemystic Innovations
+            <div className="hero-badge">Educational Excellence</div>
+            <h1 className="hero-title-elegant">
+              <span className="hero-math">Mathe</span>
+              <span className="hero-mystic">mystic</span>
+              <span className="hero-innovations">Innovations</span>
             </h1>
-            <p className="hero-subtitle">
-              Leading the future of educational excellence through innovative products.
-              We create premium learning solutions that inspire and transform education.
+            <div className="hero-decorative-line"></div>
+            <p className="hero-subtitle-elegant">
+              Transforming Education Through Innovation
             </p>
-            
-            {/* Trust Badges */}
-            <div className="trust-badges">
-              <div className="trust-item">
-                <div className="trust-icon">📦</div>
-                <span>Free Delivery</span>
-              </div>
-              <div className="trust-item">
-                <div className="trust-icon">✓</div>
-                <span>Secure Payment</span>
-              </div>
-              <div className="trust-item">
-                <div className="trust-icon">↺</div>
-                <span>Easy Returns</span>
-              </div>
-              <div className="trust-item">
-                <div className="trust-icon">★</div>
-                <span>Premium Quality</span>
-              </div>
-            </div>
+            <p className="hero-description">
+              We create premium learning solutions that inspire minds and shape futures.
+              Excellence in every product, innovation in every approach.
+            </p>
 
-            <div className="hero-actions">
-              <button className="btn-primary" onClick={() => navigate('/shop')}>
-                Explore Our Books
-                <ArrowRight size={16} />
+            <div className="hero-actions-elegant">
+              <button className="btn-primary-elegant" onClick={() => navigate('/shop')}>
+                Explore Our Products
+                <ArrowRight size={18} />
               </button>
-              <button className="btn-secondary" onClick={() => navigate('/about')}>
-                Learn Our Story
+              <button className="btn-secondary-elegant" onClick={() => navigate('/about')}>
+                Our Story
               </button>
-            </div>
-
-            {/* Payment Methods */}
-            <div className="payment-methods">
-              <span className="payment-label">We Accept:</span>
-              <div className="payment-icons">
-                <div className="payment-icon">💳</div>
-                <div className="payment-icon">🏦</div>
-                <div className="payment-icon">📱</div>
-                <div className="payment-icon">💵</div>
-              </div>
-              <span className="payment-text">Credit/Debit • UPI • Wallets • COD</span>
             </div>
           </div>
         </div>
