@@ -141,9 +141,9 @@ const Header = () => {
               <Link to="/shop" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>Shop by Subject</Link>
               <Link to="/contact" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
               <div className="mobile-nav-divider"></div>
-              {isLoggedIn ? (
+              {isAuthenticated ? (
                 <>
-                  <div className="mobile-nav-user">{currentUser?.name}</div>
+                  <div className="mobile-nav-user">{user?.name}</div>
                   <Link to="/account" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>My Account</Link>
                   <Link to="/orders" className="mobile-nav-link" onClick={() => setMobileMenuOpen(false)}>My Orders</Link>
                   <button onClick={handleLogout} className="mobile-nav-link">Logout</button>
