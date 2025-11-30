@@ -311,7 +311,7 @@ body {
 .navigation-logo-brand {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
   text-decoration: none;
   transition: opacity 0.3s ease;
 }
