@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookOpen, Target, Users, Award } from 'lucide-react';
+import { BookOpen, Target, Users, Award, Lightbulb, Heart, TrendingUp } from 'lucide-react';
 import { uniqueContent } from '../mock';
 
 const About = () => {
@@ -9,11 +9,18 @@ const About = () => {
       <section className="about-hero">
         <div className="container">
           <div className="about-hero-content">
-            <h1 className="hero-large">Where Thought Becomes Ink</h1>
+            <div className="about-hero-badge">Our Story</div>
+            <h1 className="hero-large">
+              <span className="hero-mathemystic">Mathemystic</span>
+              <span className="hero-innovations">Innovations</span>
+            </h1>
+            <div className="about-hero-decorative"></div>
+            <p className="about-hero-slogan">
+              "Transforming Education Through Innovation"
+            </p>
             <p className="hero-subtitle">
-              We believe that exceptional education begins with exceptional content.
-              Since our inception, Think has been dedicated to transforming how students
-              learn and teachers teach.
+              A vision born from passion, commitment, and the belief that every child 
+              deserves access to world-class educational resources.
             </p>
           </div>
         </div>
