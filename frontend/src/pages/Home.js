@@ -98,7 +98,7 @@ const Home = () => {
             <div className="company-product-card">
               <div className="product-card-header">
                 <h3 className="product-title-large">MYplubo</h3>
-                <p className="product-tagline">Premium Learning Solutions</p>
+                <p className="product-tagline">Plug in Build on - Work on</p>
               </div>
               <div className="product-card-image">
                 <img
@@ -108,13 +108,16 @@ const Home = () => {
               </div>
               <div className="product-card-content">
                 <p className="product-description">
-                  Comprehensive learning platform offering interactive courses, personalized learning paths, 
-                  and advanced educational tools for modern learners.
+                  Interactive learning platform where students can work on multiple subjects including 
+                  Maths, Science, Geography, History, Coding and many more.
                 </p>
                 <div className="product-features-list">
-                  <div className="feature-tag">💻 Digital Platform</div>
-                  <div className="feature-tag">🎓 Interactive Courses</div>
-                  <div className="feature-tag">📈 Progress Tracking</div>
+                  <div className="feature-tag">📐 Maths</div>
+                  <div className="feature-tag">🔬 Science</div>
+                  <div className="feature-tag">🌍 Geography</div>
+                  <div className="feature-tag">📜 History</div>
+                  <div className="feature-tag">💻 Coding</div>
+                  <div className="feature-tag">➕ Many More</div>
                 </div>
               </div>
               <a 
