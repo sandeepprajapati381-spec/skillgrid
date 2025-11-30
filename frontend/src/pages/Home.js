@@ -28,8 +28,7 @@ const Home = () => {
             <div className="ink-flow-animation"></div>
             <div className="hero-badge">Educational Excellence</div>
             <h1 className="hero-title-elegant">
-              <span className="hero-math">Mathe</span>
-              <span className="hero-mystic">mystic</span>
+              <span className="hero-mathemystic">Mathemystic</span>
               <span className="hero-innovations">Innovations</span>
             </h1>
             <div className="hero-decorative-line"></div>
