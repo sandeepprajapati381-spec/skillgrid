@@ -15,9 +15,14 @@ const Footer = () => {
                 alt="Mathemystic Innovations"
                 className="footer-logo-image"
               />
-              <div className="footer-brand-text">Mathemystic Innovations</div>
+              <div className="footer-brand-content">
+                <div className="footer-company-name">Mathemystic Innovations</div>
+                <div className="footer-product-brand">
+                  <span className="footer-think">Th<span className="footer-ink">ink</span></span>
+                  <span className="footer-slogan">Where Thought Becomes Ink</span>
+                </div>
+              </div>
             </div>
-            <p className="footer-tagline">Where Thought Becomes Ink</p>
             <p className="footer-description">
               Premium educational publishing for discerning learners.
               Transforming education through thoughtful content.
