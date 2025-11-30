@@ -53,6 +53,32 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Announcement Banner - Arithmetic Booklets */}
+      <section className="announcement-banner">
+        <div className="container">
+          <div className="announcement-content">
+            <div className="announcement-left">
+              <span className="announcement-badge">🎉 New Launch</span>
+              <h2 className="announcement-title">Our Arithmetic Booklets Are Now Available!</h2>
+              <p className="announcement-text">
+                Master mathematics with our comprehensive arithmetic workbooks designed for all grade levels.
+              </p>
+            </div>
+            <div className="announcement-right">
+              <div className="discount-highlight">
+                <span className="discount-percent">20%</span>
+                <span className="discount-label">OFF</span>
+              </div>
+              <button className="btn-announcement" onClick={() => navigate('/shop')}>
+                Order Now
+                <ArrowRight size={18} />
+              </button>
+              <p className="offer-validity">Limited time offer - Hurry up!</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Our Products Section */}
       <section className="section-padding products-showcase-section">
         <div className="container">
