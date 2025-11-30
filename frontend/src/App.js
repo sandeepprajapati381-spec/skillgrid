@@ -19,6 +19,8 @@ import AdminCustomers from './pages/AdminCustomers';
 import AdminAnalytics from './pages/AdminAnalytics';
 import AdminMarketing from './pages/AdminMarketing';
 import AdminSettings from './pages/AdminSettings';
+import Login from './pages/Login';
+import Register from './pages/Register';
 
 function App() {
   return (
