@@ -445,34 +445,6 @@ body {
   width: 100%;
 }
 
-.myplubo-header-link {
-  background: linear-gradient(135deg, #2c3e50 0%, #1a2332 100%);
-  color: #ffffff !important;
-  padding: 10px 20px !important;
-  border-radius: 0px;
-  font-weight: 600;
-  animation: pulse-glow 2s ease-in-out infinite;
-  position: relative;
-}
-
-.myplubo-header-link:after {
-  display: none;
-}
-
-.myplubo-header-link:hover {
-  background: linear-gradient(135deg, #1a2332 0%, #000000 100%);
-  transform: translateY(-1px);
-}
-
-@keyframes pulse-glow {
-  0%, 100% { 
-    box-shadow: 0 0 5px rgba(201, 169, 97, 0.3);
-  }
-  50% { 
-    box-shadow: 0 0 20px rgba(201, 169, 97, 0.6), 0 0 30px rgba(201, 169, 97, 0.3);
-  }
-}
-
 .navigation-utilities {
   display: flex;
   align-items: center;
