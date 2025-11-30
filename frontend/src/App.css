@@ -901,9 +901,34 @@ body {
 }
 
 .hero-section {
-  padding: var(--space-section) 0;
-  background: linear-gradient(to bottom, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  padding: 100px 0 120px 0;
+  background: linear-gradient(135deg, #fafaf8 0%, #f6f5e8 50%, #ebeade 100%);
   position: relative;
+  overflow: hidden;
+}
+
+.hero-section::before {
+  content: '';
+  position: absolute;
+  top: -30%;
+  right: -15%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(106, 90, 205, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  left: -10%;
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(201, 169, 97, 0.06) 0%, transparent 70%);
+  border-radius: 50%;
+  filter: blur(80px);
 }
 
 /* Brand Family Section */
