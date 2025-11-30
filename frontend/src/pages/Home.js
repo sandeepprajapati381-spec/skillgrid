@@ -21,17 +21,17 @@ const Home = () => {
         </div>
       </div>
 
-      {/* Hero Section */}
+      {/* Hero Section - Company */}
       <section className="hero-section">
         <div className="container">
           <div className="hero-content">
             <div className="ink-flow-animation"></div>
             <h1 className="hero-large">
-              Where Thought Becomes <span className="hero-ink">Ink</span>
+              Mathemystic Innovations
             </h1>
             <p className="hero-subtitle">
-              Premium educational publishing designed for creative minds.
-              Transform learning through thoughtful content and elegant design.
+              Leading the future of educational excellence through innovative products.
+              We create premium learning solutions that inspire and transform education.
             </p>
             
             {/* Trust Badges */}
