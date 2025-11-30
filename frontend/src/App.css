@@ -332,49 +332,84 @@ body {
 .brand-name-text {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 2px;
 }
 
 .company-name {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-secondary);
-  font-family: 'Inter', sans-serif;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  font-size: 11px;
-}
-
-.product-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.product-think {
-  font-size: 28px;
+  font-size: 18px;
   font-weight: 600;
   color: var(--text-primary);
-  font-family: 'Crimson Text', serif;
+  font-family: 'Inter', sans-serif;
   letter-spacing: -0.01em;
 }
 
-.ink-gradient {
-  font-style: italic;
-  font-weight: 700;
-  background: linear-gradient(135deg, #2c3e50 0%, #546e7a 50%, #6a5acd 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.company-tagline {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-secondary);
+  font-family: 'Inter', sans-serif;
 }
 
-.product-slogan {
-  font-size: 11px;
-  color: var(--text-secondary);
-  font-style: italic;
+/* Navigation Dropdown for Products */
+.nav-dropdown {
+  position: relative;
+}
+
+.dropdown-trigger {
+  cursor: pointer;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  background: var(--bg-primary);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  min-width: 280px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+  z-index: 1000;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+}
+
+.dropdown-item-nav {
+  display: block;
+  padding: 16px 20px;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border-subtle);
+  transition: background 0.2s ease;
+}
+
+.dropdown-item-nav:last-child {
+  border-bottom: none;
+}
+
+.dropdown-item-nav:hover {
+  background: var(--bg-secondary);
+}
+
+.product-item-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.product-name-nav {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
   font-family: 'Crimson Text', serif;
-  padding-left: 12px;
-  border-left: 1px solid var(--border-light);
+}
+
+.product-desc-nav {
+  font-size: 13px;
+  color: var(--text-secondary);
 }
 
 .navigation-menu {
