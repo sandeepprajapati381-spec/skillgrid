@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 
 const Login = () => {
   const navigate = useNavigate();
+  const { login } = useAuth();
   const [formData, setFormData] = useState({
     email: '',
     password: ''
@@ -21,30 +22,40 @@ const Login = () => {
     setError('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setIsLoading(true);
     setError('');
 
-    // Mock authentication - check if user exists in localStorage
-    const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
-    const user = users.find(u => u.email === formData.email && u.password === formData.password);
+    try {
+      const API_URL = process.env.REACT_APP_BACKEND_URL || 'http://localhost:8001';
+      const response = await fetch(`${API_URL}/api/login`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          email: formData.email,
+          password: formData.password
+        }),
+      });
 
-    setTimeout(() => {
-      if (user) {
-        // Store logged in user
-        localStorage.setItem('currentUser', JSON.stringify({
-          email: user.email,
-          name: user.name
-        }));
-        setIsLoading(false);
-        navigate('/');
-        window.location.reload(); // Reload to update header
-      } else {
-        setError('Invalid email or password');
-        setIsLoading(false);
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.detail || 'Login failed');
       }
-    }, 1000);
+
+      // Store token and user data using AuthContext
+      login(data.access_token, data.user);
+      
+      // Navigate to home page
+      navigate('/');
+    } catch (err) {
+      setError(err.message || 'Invalid email or password');
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
